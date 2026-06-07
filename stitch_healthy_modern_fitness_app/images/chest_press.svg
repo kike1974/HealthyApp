@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#e9e7eb"/>
+  <rect x="80" y="220" width="480" height="20" rx="4" fill="#031636" opacity="0.3"/>
+  <rect x="120" y="200" width="400" height="12" rx="6" fill="#1a2b4c"/>
+  <g transform="translate(180,100)">
+    <rect x="0" y="80" width="280" height="16" rx="8" fill="#031636"/>
+    <rect x="40" y="60" width="40" height="100" rx="20" fill="#1a2b4c"/>
+    <rect x="200" y="60" width="40" height="100" rx="20" fill="#1a2b4c"/>
+    <circle cx="140" cy="40" r="28" fill="#031636"/>
+  </g>
+  <text x="320" y="340" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#44474e">Press / Pecho</text>
+</svg>

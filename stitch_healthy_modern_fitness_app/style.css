@@ -1,0 +1,375 @@
+/* Style Guide: Performance Minimalist */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #031636;
+  --on-primary: #ffffff;
+  --primary-container: #1a2b4c;
+  --on-primary-container: #8293ba;
+  
+  --background: #fbf8fc;
+  --on-background: #1b1b1e;
+  
+  --surface: #fbf8fc;
+  --on-surface: #1b1b1e;
+  --on-surface-variant: #44474e;
+  
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f5f3f6;
+  --surface-container: #efedf0;
+  --surface-container-high: #e9e7eb;
+  --surface-container-highest: #e4e2e5;
+  
+  --outline: #75777f;
+  --outline-variant: #c5c6cf;
+  
+  --accent-green: #10B981;
+  --accent-orange: #F97316;
+  --error: #ba1a1a;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease-out;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--on-background);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Material Symbols Icon Tweaks */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.material-symbols-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom premium shadows */
+.premium-card-shadow {
+  box-shadow: 0px 4px 20px rgba(3, 22, 54, 0.03), 0px 1px 4px rgba(3, 22, 54, 0.01);
+}
+
+.premium-card-shadow-active {
+  box-shadow: 0px 8px 30px rgba(3, 22, 54, 0.06), 0px 2px 8px rgba(3, 22, 54, 0.02);
+}
+
+/* Page Screen Animations (SPA Routing) */
+.spa-screen {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.spa-screen.active {
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navigation tab bar indicators */
+.active-tab {
+  position: relative;
+  color: var(--primary) !important;
+  font-weight: 600;
+}
+
+.active-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: var(--radius-full);
+  animation: tabGrow 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes tabGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* HIIT Timer Progress Physics */
+.timer-ring-bg {
+  stroke: var(--surface-container-highest);
+}
+
+.timer-ring-active {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+}
+
+.timer-ring-active.work-state {
+  stroke: var(--primary);
+}
+
+.timer-ring-active.rest-state {
+  stroke: var(--accent-green);
+}
+
+.timer-ring-active.paused-state {
+  stroke: var(--outline);
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: var(--radius-full);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* Dynamic motivational phrase dynamic transitions */
+.phrase-fade-in {
+  animation: phraseFade 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes phraseFade {
+  0% { opacity: 0; filter: blur(4px); transform: scale(0.98); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+/* Lightbox Modal Animation */
+.lightbox-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lightbox-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-image {
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lightbox-modal.active .lightbox-image {
+  transform: scale(1);
+}
+
+/* Screen alarm alert flashes */
+@keyframes alarmFlash {
+  0%, 100% { background-color: rgba(251, 248, 252, 1); }
+  50% { background-color: rgba(249, 115, 22, 0.15); }
+}
+
+.alarm-flashing {
+  animation: alarmFlash 1s ease-in-out infinite;
+}
+
+/* Premium micro-interactions */
+.active-scale:active {
+  transform: scale(0.96);
+}
+
+.hover-scale {
+  transition: var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism overlays */
+.glass-overlay {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+.dark-glass-overlay {
+  background: rgba(3, 22, 54, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Card image gradient scrims */
+.scrim-gradient {
+  background: linear-gradient(180deg, rgba(3, 22, 54, 0) 50%, rgba(3, 22, 54, 0.6) 100%);
+}
+
+.scrim-gradient-top {
+  background: linear-gradient(360deg, rgba(3, 22, 54, 0) 50%, rgba(3, 22, 54, 0.4) 100%);
+}
+
+/* Home hero — foto real a pantalla completa */
+.home-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 22, 54, 0.35) 0%,
+    rgba(3, 22, 54, 0.05) 40%,
+    rgba(3, 22, 54, 0.55) 100%
+  );
+}
+
+#screen-inicio.active {
+  padding-top: 0;
+}
+
+#screen-inicio .menu-card {
+  transition: var(--transition-fast);
+}
+
+#screen-inicio .menu-card:active {
+  transform: scale(0.97);
+}
+
+#smoothie-detail-modal:not(.hidden).active,
+#smoothie-detail-modal.active[style*="flex"] {
+  display: flex !important;
+}
+
+#smoothie-detail-modal.hidden {
+  display: none !important;
+}
+
+#timer-alarm-overlay:not(.hidden).active,
+#timer-alarm-overlay.active[style*="flex"] {
+  display: flex !important;
+}
+
+#timer-alarm-overlay.hidden,
+#lightbox-modal.hidden {
+  display: none !important;
+}
+
+#lightbox-modal:not(.hidden).active,
+#lightbox-modal.active[style*="flex"] {
+  display: flex !important;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+nav [data-nav].bg-primary-container .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ==========================================
+   PHASE 1 GAMIFICATION STYLES
+   ========================================== */
+
+/* XP Bar fill animation */
+@keyframes xpFill {
+  from { width: 0%; }
+}
+.xp-bar-fill {
+  animation: xpFill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Streak flame pulse */
+@keyframes flamePulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%       { transform: scale(1.18); opacity: 0.85; }
+}
+.streak-flame {
+  animation: flamePulse 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Confetti particle */
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+}
+.confetti-dot {
+  position: absolute;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+/* Level-up overlay icon pulse */
+@keyframes levelupPulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(3,22,54,0.3); }
+  50%       { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(3,22,54,0); }
+}
+.levelup-pulse {
+  animation: levelupPulse 1.6s ease-in-out infinite;
+}
+
+/* Overlay fade-in transitions */
+#levelup-overlay,
+#badge-unlock-overlay,
+#notification-permission-modal {
+  transition: opacity 0.3s ease;
+}
+#levelup-overlay:not(.active),
+#badge-unlock-overlay:not(.active),
+#notification-permission-modal:not(.active) {
+  opacity: 0;
+  pointer-events: none;
+}
+#levelup-overlay.active,
+#badge-unlock-overlay.active,
+#notification-permission-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Objetivos tab active indicator */
+.active-obj-tab {
+  font-weight: 800;
+}
+
+/* Today summary stat cards entrance */
+@keyframes statIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+#today-summary > div {
+  animation: statIn 0.4s ease forwards;
+}
+#today-summary > div:nth-child(2) { animation-delay: 0.06s; }
+#today-summary > div:nth-child(3) { animation-delay: 0.12s; }
+
+/* Daily challenge item entrance */
+@keyframes challengeIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+#daily-challenges-list > div {
+  animation: challengeIn 0.35s ease forwards;
+}
+#daily-challenges-list > div:nth-child(2) { animation-delay: 0.07s; }
+#daily-challenges-list > div:nth-child(3) { animation-delay: 0.14s; }
+

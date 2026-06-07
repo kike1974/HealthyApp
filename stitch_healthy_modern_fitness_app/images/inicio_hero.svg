@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d8e2ff"/>
+      <stop offset="100%" stop-color="#fbf8fc"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031636"/>
+      <stop offset="100%" stop-color="#1a2b4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <ellipse cx="400" cy="520" rx="320" ry="40" fill="#031636" opacity="0.08"/>
+  <g transform="translate(280,120)">
+    <rect x="80" y="180" width="280" height="24" rx="12" fill="url(#navy)" opacity="0.15"/>
+    <circle cx="120" cy="200" r="48" fill="#10B981" opacity="0.9"/>
+    <rect x="200" y="80" width="28" height="200" rx="14" fill="url(#navy)"/>
+    <rect x="260" y="120" width="28" height="160" rx="14" fill="url(#navy)"/>
+    <rect x="320" y="100" width="28" height="180" rx="14" fill="#10B981"/>
+    <path d="M 200 280 Q 280 200 360 280" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="80" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700" fill="#031636">HEALTHY</text>
+</svg>

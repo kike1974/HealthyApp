@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#eabf8a",
+            "error-container": "#ffdad6",
+            "secondary": "#5c5f60",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f5f3f6",
+            "primary-container": "#1a2b4c",
+            "primary": "#031636",
+            "inverse-primary": "#b6c6f0",
+            "surface-dim": "#dbd9dd",
+            "on-primary-fixed": "#071b3b",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#191c1d",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#b6c6f0",
+            "on-tertiary-fixed": "#2a1800",
+            "surface-container-highest": "#e4e2e5",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#c5c7c8",
+            "surface-bright": "#fbf8fc",
+            "on-background": "#1b1b1e",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#44474e",
+            "outline-variant": "#c5c6cf",
+            "surface-variant": "#e4e2e5",
+            "primary-fixed": "#d8e2ff",
+            "on-primary-fixed-variant": "#364669",
+            "background": "#fbf8fc",
+            "inverse-on-surface": "#f2f0f3",
+            "tertiary-container": "#3f2600",
+            "tertiary-fixed": "#ffddb5",
+            "on-primary-container": "#8293ba",
+            "on-tertiary-container": "#b28c5b",
+            "on-surface": "#1b1b1e",
+            "secondary-container": "#e1e3e4",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#5e4117",
+            "tertiary": "#241300",
+            "secondary-fixed": "#e1e3e4",
+            "surface-container": "#efedf0",
+            "surface": "#fbf8fc",
+            "on-secondary-container": "#626566",
+            "outline": "#75777f",
+            "surface-tint": "#4e5e82",
+            "surface-container-high": "#e9e7eb",
+            "inverse-surface": "#303033",
+            "on-secondary-fixed-variant": "#454748",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-lg": "32px",
+            "gutter": "16px",
+            "stack-md": "16px",
+            "container-margin": "24px",
+            "unit": "8px",
+            "stack-sm": "8px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-md-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "headline-md-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm docked full-width top-0 sticky z-40">
+<div class="flex justify-between items-center w-full px-container-margin py-unit h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a person with a friendly expression, set against a clean, neutral background. The lighting is bright and high-key, consistent with a premium health app's aesthetic. The image is crisp and clear, conveying a sense of personal connection and professional care in a minimalist digital environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeF_rNwdvpiRxD0duIJDg2tjTmQIZkvlMQQ5Et-5xfLcqU5buEDODpqbfd9Yc9LocsUBhIhyyCOIy2RSlRXO7kePm7hzWx_f7Ll4E-hRpjAn8lkfi6i5v4DHlcYgDQiIbaff8HAV3gij_dpjyPhS0enYGhcquVS1bwoUsN062yJE4uPDyeiRU9XSXDpw2rFdMtF3hD5pKOZZIqNqkg_B5-A4d7Ec5s8xq5uA9icWVl2PR4q2LF4y0pNxV_eCFBzkZ0DOkiszHEfPA5"/>
+</div>
+<h1 class="text-headline-md-mobile font-headline-md-mobile text-primary dark:text-inverse-primary tracking-tight font-bold">Ejercicios</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 px-container-margin py-stack-md max-w-5xl mx-auto w-full">
+<!-- Muscle Group Selection - Horizontal Bento Grid -->
+<section class="mb-stack-lg">
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-unit uppercase tracking-widest">Grupos Musculares</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+<!-- Pecho (Active) -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-primary-container text-on-primary-container shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessibility_new</span>
+<span class="text-label-md font-label-md">Pecho</span>
+</button>
+<!-- Espalda -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">fitness_center</span>
+<span class="text-label-md font-label-md">Espalda</span>
+</button>
+<!-- Bíceps -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">humerus</span>
+<span class="text-label-md font-label-md">Bíceps</span>
+</button>
+<!-- Tríceps -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">exercise</span>
+<span class="text-label-md font-label-md">Tríceps</span>
+</button>
+<!-- Hombros -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">person_play</span>
+<span class="text-label-md font-label-md">Hombros</span>
+</button>
+<!-- Piernas -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">directions_run</span>
+<span class="text-label-md font-label-md">Piernas</span>
+</button>
+<!-- Abdominales -->
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-2xl">conditions</span>
+<span class="text-label-md font-label-md">Abdominales</span>
+</button>
+</div>
+</section>
+<!-- Exercise Detail Section -->
+<section>
+<div class="flex items-center justify-between mb-unit">
+<h2 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest">Recomendado</h2>
+<span class="text-label-sm font-label-sm text-primary">Ver todos</span>
+</div>
+<!-- Exercise Card: Press de Pecho -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-surface-container-highest transition-all hover:shadow-lg">
+<div class="relative aspect-[16/9] w-full bg-surface-container-low overflow-hidden">
+<img alt="Press de Pecho Form Guide" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgLwVYUQ6ZJQMVHuFiquBFICKhomDWmsaWGnidiQ9xM2qdsg1Vx-XlMVWuBxWUn7jU7LxRCAMLMQbl8nMK3dK7JJAV7clssNjBaE0-D2VRtrUNBSoNfiS1JS7bpLaUm_3upGgJLBGizY2F7-6WxYjKtR0aMBPabwSqD9JH5anRn5alLxjJlvX6YXeC2327ff0Tvp81TAsNHeMUFxid9w96TFUwdRgdrppSpYQ-z8rEXnSp9bqci1-WazVOHqCaZ1FUx4blu-sedDC7"/>
+<div class="absolute top-4 right-4 bg-primary/80 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="text-label-sm font-label-sm text-white">Intermediate</span>
+</div>
+</div>
+<div class="p-container-margin">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-headline-md font-headline-md text-primary mb-1">Press de Pecho</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Un ejercicio fundamental para desarrollar la fuerza y el volumen del pectoral.</p>
+</div>
+<button class="p-2 text-primary hover:bg-primary-container/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<!-- Muscle Map & Stats Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Details List -->
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-2xl">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bubble</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Músculos</p>
+<p class="text-body-md font-body-md font-medium">Pectoral Mayor, Tríceps, Deltoides</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-2xl">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">repeat</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Recomendación</p>
+<p class="text-body-md font-body-md font-medium">4 series de 8-12 repeticiones</p>
+</div>
+</div>
+</div>
+<!-- Technical Instructions -->
+<div class="bg-primary-container p-4 rounded-2xl text-on-primary-container flex flex-col justify-center">
+<p class="text-label-sm font-label-sm opacity-70 mb-2 uppercase tracking-wider">Técnica Pro</p>
+<p class="text-body-md font-body-md leading-relaxed italic text-white/90">
+                "Mantén las escápulas retraídas y los codos en un ángulo de 45 grados respecto al torso para maximizar la activación y proteger los hombros."
+              </p>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-primary text-white rounded-2xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">play_circle</span>
+            Ver Tutorial de Técnica
+          </button>
+</div>
+</div>
+</section>
+<!-- Secondary List (Placeholder) -->
+<section class="mt-stack-lg">
+<h2 class="text-label-md font-label-md text-on-surface-variant mb-unit uppercase tracking-widest">Otros ejercicios de pecho</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl border border-surface-container-highest hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest overflow-hidden">
+<div class="w-full h-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-body-md font-semibold text-primary">Aperturas con Mancuerna</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">3 series • 15 reps • Principiante</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl border border-surface-container-highest hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest overflow-hidden">
+<div class="w-full h-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-body-md font-semibold text-primary">Press Inclinado con Barra</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">4 series • 10 reps • Avanzado</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-margin pb-6 pt-2 bg-surface dark:bg-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl">
+<button class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">local_drink</span>
+</button>
+<button class="flex items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full p-3 transition-all active:scale-90 duration-150 shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-full transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">timer</span>
+</button>
+</nav>
+</body></html>

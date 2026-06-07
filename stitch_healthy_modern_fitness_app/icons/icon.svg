@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031636" />
+      <stop offset="100%" stop-color="#1A2B4C" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background with premium rounded corner -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  
+  <!-- Outer glowing path -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="url(#accentGrad)" stroke-width="8" stroke-opacity="0.15" />
+  
+  <!-- Stylized dynamic 'H' merging into a leaf and a heart-rate pulse -->
+  <g transform="translate(116, 116)">
+    <!-- Heart Rate Pulse behind -->
+    <path d="M 40 140 L 90 140 L 110 80 L 140 220 L 165 110 L 180 140 L 240 140" 
+          fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+    
+    <!-- Bold 'H' Columns with leaf flourish -->
+    <!-- Left Column -->
+    <rect x="50" y="40" width="32" height="200" rx="16" fill="url(#accentGrad)" />
+    
+    <!-- Right Column -->
+    <rect x="198" y="40" width="32" height="200" rx="16" fill="url(#accentGrad)" />
+    
+    <!-- Dynamic crossbar styled as a rising energy ribbon -->
+    <path d="M 82 132 C 120 120, 160 120, 198 132" fill="none" stroke="url(#accentGrad)" stroke-width="28" stroke-linecap="round" />
+    
+    <!-- Small accent green dot representing wellness and focus -->
+    <circle cx="214" cy="40" r="16" fill="#ffffff" />
+  </g>
+</svg>

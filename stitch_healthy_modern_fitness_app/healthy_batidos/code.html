@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healthy - Batidos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#eabf8a",
+                    "error-container": "#ffdad6",
+                    "secondary": "#5c5f60",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f5f3f6",
+                    "primary-container": "#1a2b4c",
+                    "primary": "#031636",
+                    "inverse-primary": "#b6c6f0",
+                    "surface-dim": "#dbd9dd",
+                    "on-primary-fixed": "#071b3b",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b6c6f0",
+                    "on-tertiary-fixed": "#2a1800",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#c5c7c8",
+                    "surface-bright": "#fbf8fc",
+                    "on-background": "#1b1b1e",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#44474e",
+                    "outline-variant": "#c5c6cf",
+                    "surface-variant": "#e4e2e5",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary-fixed-variant": "#364669",
+                    "background": "#fbf8fc",
+                    "inverse-on-surface": "#f2f0f3",
+                    "tertiary-container": "#3f2600",
+                    "tertiary-fixed": "#ffddb5",
+                    "on-primary-container": "#8293ba",
+                    "on-tertiary-container": "#b28c5b",
+                    "on-surface": "#1b1b1e",
+                    "secondary-container": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5e4117",
+                    "tertiary": "#241300",
+                    "secondary-fixed": "#e1e3e4",
+                    "surface-container": "#efedf0",
+                    "surface": "#fbf8fc",
+                    "on-secondary-container": "#626566",
+                    "outline": "#75777f",
+                    "surface-tint": "#4e5e82",
+                    "surface-container-high": "#e9e7eb",
+                    "inverse-surface": "#303033",
+                    "on-secondary-fixed-variant": "#454748",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "container-margin": "24px",
+                    "unit": "8px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-tab { position: relative; color: #031636; }
+        .active-tab::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 3px; background-color: #031636; border-radius: 4px; }
+        .premium-card-shadow { box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-container-margin py-unit h-16 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-bold tracking-tight text-primary">Batidos</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwg8-mH67aAQdG5twy8NyvFkbwrEpCUqZjmFyeuJLGDEYzeajT0DIS78zfFrIAKuyJuzBKvHgM-KnUaWm6Q4mHoAk1QZJRuce9DVHgf5ErGPXfezJMRw5Ma3jPgs80z5bIusNx92jJvf3xQ733TXYzQZrQkj6a9216XdxOED5dZhYsGVBOfnJn56niJbptVglIzSVB9hD0FZPtD_YtAD5EpB_CyChtiRlOSsp0DhTpyvcm7y_lzboNqGH8oWjrJPE_6JnUV_p2Gtsu"/>
+</div>
+</div>
+</header>
+<main class="px-container-margin">
+<!-- Tabs -->
+<div class="flex gap-stack-lg border-b border-outline-variant mt-stack-md">
+<button class="pb-2 text-label-md font-label-md active-tab">Proteicos</button>
+<button class="pb-2 text-label-md font-label-md text-on-surface-variant">Adelgazar</button>
+</div>
+<!-- Section Title & Filter -->
+<div class="flex justify-between items-end mt-stack-lg mb-stack-md">
+<div>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest">Recomendados</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Nutrición Líquida</h2>
+</div>
+<button class="flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+                Filtrar
+            </button>
+</div>
+<!-- Vertical Content List -->
+<div class="space-y-stack-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-[24px] premium-card-shadow overflow-hidden flex flex-col active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="relative h-56 w-full">
+<img alt="Super Green Detox Smoothie" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHf1yPTGsDWVzeLeMTc7gWoIS7PTnwTnuzZDXQKg6rjeNKipMObaCmHECDJpvBZMkye-GTgvNBDLaWmM4slB5et870-QgaxqrNI8Z9wZsnK98YjaOXISqef8nV5MkJ6HhqHtNsFu4DsxMTP9K2AM8ksxf7lqsXeYaielLhLuyCJa1jniM5vp9uDCVdcM9kG750uYnNzpWBWFCru0fvgonrzFmronoAl6Cj_Sdv2YrcAFu36uM22uMr9TS9OZcsGwlEbLmq2dGykfZF"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
+<span class="text-label-sm font-bold text-primary">NUEVO</span>
+</div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-headline-md font-semibold text-primary">Super Green Detox</h3>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined fill-1 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md ml-1">4.9</span>
+</div>
+</div>
+<div class="flex gap-4 mb-4">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Calorías</span>
+<span class="text-body-md font-bold text-primary">250 kcal</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Proteína</span>
+<span class="text-body-md font-bold text-primary">12g</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Tiempo</span>
+<span class="text-body-md font-bold text-primary">5 min</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Espinacas</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Manzana Verde</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Chía</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Limón</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-[24px] premium-card-shadow overflow-hidden flex flex-col active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="relative h-56 w-full">
+<img alt="Protein Berry Blast" class="w-full h-full object-cover" data-alt="A vibrant purple berry smoothie in a tall glass, decorated with fresh blueberries and a mint leaf. The setting is a minimalist, bright kitchen with soft natural sunlight streaming in, creating a high-performance wellness atmosphere. The photography is clean, crisp, and high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB5gI_pyBXNr8cgYQcfRD0FcorMFUKCKfQWwNyOV1N-0phF8vAWR1PP79GzDB8zaFrw6yCj9ylwI9uxRP0hIO-GMFAKspr_ezRYLQsNVxJ6B8hHWXZ9gZrxlD12gMMGylrHs2f69eVz-S96P16DktEBEdRsP_DukKQO0VnrH_azsckChVBsUxcz791tfxPcS1hwqdHRm37s20bEbKVhUevV55DLP2xi9tp7zwsA0t03iyCAUNyi6qpEX2gD2ywqWTLEmR5EDuupkuV"/>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="bg-primary px-3 py-1 rounded-full text-white text-label-sm font-medium">Post-Entreno</div>
+</div>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-headline-md font-semibold text-primary">Protein Berry Blast</h3>
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+<div class="flex gap-4 mb-4">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Calorías</span>
+<span class="text-body-md font-bold text-primary">310 kcal</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Proteína</span>
+<span class="text-body-md font-bold text-primary">28g</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Fibra</span>
+<span class="text-body-md font-bold text-primary">8g</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Proteína de Suero</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Arándanos</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Leche de Almendras</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-[24px] premium-card-shadow overflow-hidden flex flex-col active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="relative h-56 w-full">
+<img alt="Tropical Sunrise Energy" class="w-full h-full object-cover" data-alt="A creamy golden tropical smoothie with mango and turmeric, served in a heavy designer glass. The background is a professional studio setting with soft shadows and a warm, morning glow. The composition focuses on the rich texture and vibrant energy of the ingredients, maintaining a premium luxury wellness aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmZgL48sMTPYlp49hkKwFpztsEJtDccv86s2Kp46t-esL6PzyJezRXjPlapYnp9QMdBSw_BfvuTg-6hiPkNaqUil188ZzL7t8lRxOh-uHZqCjHSEHOnEr6n60zc51D06lloP-LkI_5aT8UloA53o2HyurFAcu6txwcGV-hhtRbCbR4BFEj5T_7iv6xpuG0quhXa2eiOcL-eQw_BkdOb-zWbmjbgONIv3hym4nh-nnQ9-9Anca_IjSouLexL97xf3XHO_OYI9QgITDc"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-headline-md font-semibold text-primary">Tropical Sunrise</h3>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined fill-1 text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-label-md ml-1">Energía</span>
+</div>
+</div>
+<div class="flex gap-4 mb-4">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Calorías</span>
+<span class="text-body-md font-bold text-primary">285 kcal</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Proteína</span>
+<span class="text-body-md font-bold text-primary">15g</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">Grasas</span>
+<span class="text-body-md font-bold text-primary">6g</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Mango</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Cúrcuma</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Gengibre</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm text-secondary">Yogur Griego</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-margin pb-6 pt-2 bg-surface dark:bg-surface shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+<a class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="flex items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full p-3 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_drink</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant dark:text-outline-variant p-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">timer</span>
+</a>
+</nav>
+</body></html>

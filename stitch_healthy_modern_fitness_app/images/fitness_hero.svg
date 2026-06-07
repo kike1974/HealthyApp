@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#efedf0"/>
+  <rect x="40" y="200" width="560" height="12" rx="6" fill="#031636" opacity="0.2"/>
+  <g transform="translate(200,60)">
+    <ellipse cx="120" cy="200" rx="100" ry="16" fill="#031636" opacity="0.1"/>
+    <rect x="90" y="80" width="60" height="120" rx="30" fill="#1a2b4c"/>
+    <rect x="50" y="100" width="180" height="16" rx="8" fill="#031636"/>
+    <circle cx="120" cy="60" r="28" fill="#1a2b4c"/>
+  </g>
+  <text x="320" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#44474e">Entrenamiento</text>
+</svg>

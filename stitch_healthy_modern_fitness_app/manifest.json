@@ -1,0 +1,25 @@
+{
+  "name": "Healthy - Premium Fitness & Nutrición",
+  "short_name": "Healthy",
+  "description": "Tu entrenador personal y de nutrición premium digital. Rutinas diarias, batidos saludables, objetivos y temporizador HIIT.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fbf8fc",
+  "theme_color": "#031636",
+  "orientation": "portrait-primary",
+  "categories": ["fitness", "lifestyle", "sports"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
